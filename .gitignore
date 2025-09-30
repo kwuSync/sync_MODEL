@@ -1,0 +1,8 @@
+# Large model files
+*.safetensors
+
+# IDE settings folder
+.idea/
+
+# Python cache files
+__pycache__/

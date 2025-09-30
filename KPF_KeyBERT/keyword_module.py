@@ -1,16 +1,24 @@
 import numpy as np
 import itertools
-
+import os
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sentence_transformers import SentenceTransformer
 
 from bareunpy import Tagger
 
-API_KEY = "koba-M3CMSHQ-ZRBUUNI-WHTY2KI-NUYJDCY" # KPF에서 제공하는 API_KEY
-tagger = Tagger(API_KEY,'175.106.88.249',5757) # KPF에서 제공하는 바른 형태소분석기
+API_KEY = 'koba-KODLABQ-DG6E3FQ-UXPAN5A-SBBKIXQ'  # bareun에서 제공하는 개인 API_KEY
 
-model = SentenceTransformer('kpfSBERT')
+# 명시적으로 인자명을 지정해야 함
+tagger = Tagger(API_KEY, host='localhost', port=5757)
+
+#tagger = Tagger(API_KEY,'175.106.88.249',5757) # KPF에서 제공하는 바른 형태소분석기
+
+# model = SentenceTransformer('./kpfSBERT')
+
+current_dir = os.path.dirname(os.path.abspath(__file__))  # keyword_module.py 경로
+model_path = os.path.abspath(os.path.join(current_dir, "kpfSBERT"))  # 같은 폴더 내 하위 디렉토리
+model = SentenceTransformer(model_path)
 
 def keyword_ext(text):
 
@@ -25,7 +33,7 @@ def keyword_ext(text):
     doc_embedding = model.encode([text])
     candidate_embeddings = model.encode(candidates)
 
-    return mmr(doc_embedding, candidate_embeddings, candidates, top_n=5, diversity=0.2)
+    return mmr(doc_embedding, candidate_embeddings, candidates, top_n=5, diversity=0.2) #top_n <여기서 조절
 
 def mmr(doc_embedding, candidate_embeddings, words, top_n, diversity):
 

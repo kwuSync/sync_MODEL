@@ -1,0 +1,46 @@
+https://aihub.or.kr/aihubdata/data/view.do?currMenu=115&topMenu=100&aihubDataSe=realm&dataSetSn=97
+
+https://dacon.io/competitions/official/235673/overview/description
+
+---------------------------------------데이터셋 참고--------------------------------------------------------
+
+
+
+https://huggingface.co/gogamza/kobart-summarization
+
+https://github.com/seujung/KoBART-summarization?utm_source=chatgpt.com
+
+https://github.com/SKT-AI/kobart
+
+
+https://github.com/nlpai-lab/KULLM?tab=readme-ov-file
+
+-------------------------------------------------생성 하는데 있어 참고한 모델----------
+
+
+<5/12 팀원들한테 설명해야 할점> 
+1.도커로 포트 열어서 바른 서버에 접근하는게 가장 좋은 방법이다. keyword extraction을 위해서는 bareun 서버에 접근해야하기 때문이다.
+2.그래서 docker desktop을 설치 후 , baruen 을 설치하고 , api 키를 등록하는 방법을 팀원에게 설명해야한다.
+(문서화해서 노션에 올리겠음.)
+
+
+<기타 개발하면서 드는 생각>
+
+1.키워드가 명사형으로 뽑히지 않는 문제가 있음. ->전체 아키텍처 개발 후 리팩터링
+
+2.clustering의 다양한 알고리즘의 사용. (DBSCAN 위주로 조사해서 지금은 개발했음.) ->전체 아키텍처 개발 후 브랜치 따서 실험
+
+3.생성형 요약 모델을 여러개 시험해보고 있는데 어떻게 테스팅 할 것인지. -> ???
+
+4.생성형 요약이다보니까 테스트할 수단이 인간이 경험적으로 확인하는 방법밖에 ...?? (따로 라벨링이 있는게 아니라)
+
+5.프론트엔드와 백엔드에 어떤 저장형식으로 줘야하지 JSON? CSV? TXT?
+
+
+
+
+
+-----<추가 구현>--------------
+
+<클러스터 된 기사 들의 키워들의 빈도를 가지고 생성기사의 대표키워드를 제시하자>
+

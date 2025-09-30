@@ -7,6 +7,10 @@ import torch.nn.functional as F
 import warnings
 warnings.filterwarnings(action='ignore')
 
+# 1. 디바이스 설정
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+
 ###########################################################################################################
 
 # label
@@ -45,15 +49,15 @@ region_id2label = {i: label for label, i in region_label2id.items()}
 ###########################################################################################################
 
 # tokenizer 및 model 불러오기
-tokenizer = AutoTokenizer.from_pretrained("kpfbert")
+tokenizer = AutoTokenizer.from_pretrained("../kpfbert",use_fast=False,local_files_only=True)
 # huggingface 분류모델 불러오기
 kpf_model1 = BertForSequenceClassification.from_pretrained("KPF/KPF-bert-cls1")
 kpf_model2 = BertForSequenceClassification.from_pretrained("KPF/KPF-bert-cls2")
 kpf_model3 = BertForSequenceClassification.from_pretrained("KPF/KPF-bert-cls3")
 
-kpf_model1.to("cuda")
-kpf_model2.to("cuda")
-kpf_model3.to("cuda")
+kpf_model1.to(device)
+kpf_model2.to(device)
+kpf_model3.to(device)
 
 ###########################################################################################################
 
@@ -63,7 +67,7 @@ def cls_predict(text):
     test_tokenized = tokenizer(text, padding='max_length', truncation=True, stride=300, max_length=512, return_tensors="pt",
               return_token_type_ids=False, return_attention_mask=False, return_offsets_mapping=False)['input_ids']
     input = test_tokenized
-    input = test_tokenized.to("cuda")
+    input = test_tokenized.to(device)
 
     output1 = kpf_model1(input)
     output2 = kpf_model2(input)
